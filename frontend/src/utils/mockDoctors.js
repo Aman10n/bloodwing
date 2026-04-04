@@ -1,0 +1,62 @@
+export const MOCK_DOCTORS = [
+  {
+    id: 'doc_1',
+    name: 'Dr. Ananya Sharma',
+    title: 'Clinical Psychologist',
+    experience: '8+ years',
+    rating: 4.8,
+    reviews: 120,
+    photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80',
+    tags: ['Anxiety', 'Stress', 'Sleep Issues'],
+    availability: 'Available Today',
+    nextSlot: null,
+    about: 'I specialize in helping individuals manage anxiety and burnout using evidence-based techniques like CBT and mindfulness. My approach is warm, structured, and focused on practical coping skills.',
+    credentials: ['PhD in Clinical Psychology', 'MSc Cognitive Therapy', 'Former Head at Fortis Healthcare'],
+    price: '₹1200 / session'
+  },
+  {
+    id: 'doc_2',
+    name: 'Dr. Rahul Verma',
+    title: 'Psychiatrist',
+    experience: '12+ years',
+    rating: 4.9,
+    reviews: 245,
+    photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80',
+    tags: ['Depression', 'Bipolar', 'Medication'],
+    availability: 'Next slot: 5:30 PM',
+    nextSlot: 'Today, 5:30 PM',
+    about: 'Dedicated psychiatrist focused on holistic management of mood disorders. I work collaboratively with therapists to ensure medication is a stepping stone to wellness, not just a standalone fix.',
+    credentials: ['MD Psychiatry', 'AIIMS Certified', '12 Years Clinical Practice'],
+    price: '₹1500 / session'
+  },
+  {
+    id: 'doc_3',
+    name: 'Dr. Meera Iyer',
+    title: 'Counseling Psychologist',
+    experience: '5+ years',
+    rating: 4.7,
+    reviews: 89,
+    photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80',
+    tags: ['Relationships', 'Trauma', 'Stress'],
+    availability: 'Available Tomorrow',
+    nextSlot: 'Tomorrow, 10:00 AM',
+    about: 'I create a safe, non-judgmental space for you to explore past traumas and relationship complexities. We will pace our sessions based on your comfort and readiness to heal.',
+    credentials: ['MPhil Counseling', 'Trauma-Informed Care Certified', '5 Years Practice'],
+    price: '₹900 / session'
+  },
+  {
+    id: 'doc_4',
+    name: 'Dr. Kabir Malik',
+    title: 'Therapist',
+    experience: '3+ years',
+    rating: 4.6,
+    reviews: 42,
+    photo: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80',
+    tags: ['Burnout', 'Work Stress', 'Anxiety'],
+    availability: 'Available Today',
+    nextSlot: null,
+    about: 'Relatable, approachable therapy for young professionals. If you are dealing with imposter syndrome or corporate burnout, I can help you set boundaries and regain confidence.',
+    credentials: ['MA Psychology', 'Corporate Wellness Coach'],
+    price: '₹800 / session'
+  }
+]
