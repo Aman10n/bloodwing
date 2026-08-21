@@ -1,66 +1,66 @@
-# 🧠 Bloodwing — Mental Health Care Platform
+# Bloodwing
 
-A full-stack mental health care web application that provides personalized, role-specific dashboards for **patients**, **doctors**, and platform **admins** — powered by AI-driven sentiment analysis and an intelligent wellness chatbot.
+A full-stack mental-wellness platform prototype with role-oriented dashboards, journaling, mood tracking, and AI-assisted check-ins.
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688?logo=fastapi&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8?logo=pwa&logoColor=white)
 
----
+## Project focus
 
-## ✨ Key Features
+Bloodwing explores how a single platform can support patients, clinicians, and administrators while keeping daily wellness interactions approachable. It combines a React progressive web app with a FastAPI service, MongoDB persistence, and optional LLM integrations.
 
-- **Role-Based Dashboards** — Distinct UIs for patients (calm/warm), doctors (professional), and admins (system control)
-- **Daily AI Check-in** — A personalized survey on login that provides psychological insights and actionable recommendations using Groq AI
-- **AI Wellness Chatbot (Aura)** — Mood-aware chatbot with real-time sentiment analysis and crisis detection
-- **Interactive Mood Gauge** — Visual arc meter for daily mood tracking with journal integration
-- **Smart Onboarding** — Role-specific onboarding flows with themed registration pages
-- **Weekly Journal** — Write, view, and manage personal journal entries with mood tags
-- **Wellness Tasks & Exercises** — Curated activities like mindful breathing, gratitude lists, and guided meditation
-- **Crisis Support** — Automatic crisis detection with helpline numbers (iCall, NIMHANS, Vandrevala Foundation)
+## Capabilities
 
----
+- Separate patient, doctor, and administrator experiences
+- Daily check-ins with generated insights and recommendations
+- Mood-aware wellness chatbot with sentiment and crisis-keyword handling
+- Mood gauge, journal entries, tasks, and guided exercises
+- Doctor discovery and appointment-oriented workflows
+- Progressive web app support and responsive dashboards
+- Optional Groq and Gemini integrations with local configuration
 
-## 🛠️ Tech Stack
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React PWA] -->|REST| API[FastAPI]
+    API --> DB[(MongoDB)]
+    API --> AI[Groq or Gemini]
+    API --> NLP[Sentiment services]
+```
 
 | Layer | Technology |
-|-------|-----------|
-| Frontend | React 18, Vite, Framer Motion, Tailwind CSS |
-| Backend | FastAPI, Uvicorn, Motor (MongoDB async) |
-| AI/ML | Custom Sentiment Engine, Groq LLM API |
-| Database | MongoDB Atlas |
-| Auth | Zustand + localStorage |
+| --- | --- |
+| Frontend | React 18, Vite 5, Tailwind CSS, Framer Motion, Zustand |
+| Backend | FastAPI, Pydantic, Motor, Uvicorn |
+| Data | MongoDB |
+| AI | Groq and Gemini integrations, custom sentiment logic |
 
----
-
-## 🔑 Demo Credentials
-
-Use these default accounts to instantly explore the different role dashboards without registering:
-
-### Admin Dashboard Access
-- **Email:** `admin@bloodwing.com`
-- **Password:** `admin123`
-
-### Doctor Dashboard Access
-| Doctor Name | Email | Password |
-| :--- | :--- | :--- |
-| **Dr. Ananya Sharma** | `sharma@bloodwing.com` | `password123` |
-| **Dr. Rahul Verma** | `verma@bloodwing.com` | `password123` |
-| **Dr. Meera Iyer** | `iyer@bloodwing.com` | `password123` |
-| **Dr. Kabir Malik** | `malik@bloodwing.com` | `password123` |
-
----
-
-## 🚀 Quick Setup
+## Run locally
 
 ### Prerequisites
+
 - Node.js 18+
 - Python 3.10+
-- MongoDB (local or Atlas)
+- MongoDB locally or through Atlas
 
-### Frontend
+### 1. Backend
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn app.main:app --reload --port 8000
+```
+
+The API runs at `http://localhost:8000`; interactive documentation is available at `http://localhost:8000/docs`.
+
+### 2. Frontend
 
 ```bash
 cd frontend
@@ -68,68 +68,51 @@ npm install
 npm run dev
 ```
 
-Opens at `http://localhost:3000`
+Open `http://localhost:3000`. Vite proxies `/api` calls to the local backend.
 
-### Backend
+## Environment variables
 
-```bash
-cd backend
-pip install -r requirements.txt
-cp .env.example .env    # fill in your keys
-uvicorn app.main:app --reload
-```
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `MONGODB_URL` | Yes | MongoDB connection string |
+| `MONGODB_DB` | No | Database name; defaults to `bloodwing` |
+| `GROQ_API_KEY` | No | Groq-backed AI responses |
+| `GEMINI_API_KEY` | No | Gemini-backed AI responses |
+| `SECRET_KEY` | Yes outside a throwaway demo | Application signing secret |
+| `ALLOWED_ORIGINS` | No | JSON list of permitted frontend origins |
 
-Runs at `http://localhost:8000`
+Use the included `backend/.env.example` as a safe template. Never commit real keys.
 
----
+## Demo-data warning
 
-## 📁 Project Structure
+Seeded accounts and passwords are for isolated local testing only. Replace every demo credential before deployment and never reuse those values for another account or service.
 
-```
+## Repository layout
+
+```text
 bloodwing/
-├── frontend/          # React + Vite SPA
-│   ├── src/
-│   │   ├── components/    # Navbar, AuthModal, AIChatbot
-│   │   ├── pages/         # Landing, Home, Dashboards, Auth pages
-│   │   ├── stores/        # Zustand auth store
-│   │   ├── utils/         # Sentiment engine
-│   │   └── styles/        # Dashboard & auth CSS
-│   └── vercel.json        # Deployment config
-├── backend/           # FastAPI server
-│   ├── app/
-│   │   ├── api/           # Route handlers
-│   │   ├── core/          # Config, database
-│   │   ├── models/        # Data models
-│   │   └── services/      # Business logic
-│   └── render.yaml        # Deployment config
-└── ml/                # ML models & notebooks
+├── frontend/    # React PWA
+├── backend/     # FastAPI service
+├── ml/          # Experiments and model-related work
+└── docs/        # Setup documentation
 ```
 
----
+## Safety and privacy
 
-## 🔮 Future Enhancements
+- This is an educational prototype, not a medical device or a substitute for professional care.
+- Automated sentiment or crisis detection can miss context and must not be the sole basis for a clinical decision.
+- Do not enter real patient records or confidential health information into a development deployment.
+- Production use requires verified clinical workflows, encryption, access controls, audit logs, consent, retention policies, and applicable regulatory review.
+- Anyone in immediate danger should contact local emergency or crisis services.
 
-### 1. 🌐 Multi-Language AI Support
-Integrate multilingual NLP models (e.g., **IndicBERT**, **mBERT**) to support mental health conversations in **Hindi, Tamil, Bengali, Telugu** and other regional languages — making the platform accessible to non-English speakers across India.
+## Roadmap
 
-### 2. 🎙️ Voice-Based Mood Detection
-Add speech-to-text + **vocal emotion recognition** using models like Wav2Vec 2.0 to analyze tone, pitch, and speech patterns — detecting stress, sadness, or anxiety from voice alone, enabling hands-free mood logging.
+- Multilingual support for Indian languages
+- Voice and accessibility improvements
+- Longitudinal mood analytics with explicit user consent
+- Clinician-reviewed wellness content
+- Production-grade authentication and privacy controls
 
-### 3. 📊 Predictive Mental Health Analytics
-Use **time-series ML models** (LSTM/Prophet) on historical mood, sleep, and journal data to predict mood trends and flag early warning signs of depressive episodes — alerting doctors and caregivers proactively.
+## Author
 
-### 4. 🤖 AI-Powered Personalized Therapy Plans
-Leverage **LLM fine-tuning** (Llama 3 / GPT-4) to generate personalized CBT (Cognitive Behavioral Therapy) exercises, coping strategies, and daily wellness plans tailored to each patient's mood history and concerns.
-
-### 5. 🧬 Facial Emotion Recognition
-Integrate **real-time facial emotion detection** using computer vision (DeepFace/FER) during video check-ins — allowing the platform to passively gauge emotional state during therapy sessions and auto-log mood without manual input.
-
----
-
-## 👥 Team
-
-Built with ❤️ for better mental health care.
-
-## 📄 License
-
-MIT License — feel free to use, modify, and distribute.
+Built by [Aman Koley](https://github.com/Aman10n).
